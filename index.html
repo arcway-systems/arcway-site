@@ -56,7 +56,7 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 /* services */
 .dark{background:var(--dark);color:#ecedef}
 .dark .lead{color:#a3a6ad}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:1px;background:#2c2e33;border:1px solid #2c2e33;margin-top:44px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1px;background:#2c2e33;border:1px solid #2c2e33;margin-top:44px}
 .svc{background:var(--dark);padding:28px 26px 30px}
 .svc svg{width:40px;height:40px;margin-bottom:18px}
 .svc p{color:#a3a6ad;margin-top:8px;font-size:16px}
@@ -74,37 +74,14 @@ nav .btn{min-height:40px;padding:0 16px;font-size:15px}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li:nth-child(n+2) .dot{background:#ecedef}}
 .steps p{color:var(--soft);margin-top:8px}
 
-/* experience */
-.white{background:var(--card)}
-.xp{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(28px,5vw,80px);margin-top:12px}
-.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px;margin-top:36px}
-.fig b{display:block;font-size:clamp(40px,5vw,60px);line-height:1;font-weight:600;letter-spacing:-.03em}
-.fig b span{color:var(--acc)}
-.fig small{display:block;margin-top:8px;color:var(--soft);font-size:15px}
-.note{font-size:14px;color:var(--soft);margin-top:28px;max-width:52ch}
-.roles{display:grid;gap:0}
-.role{padding:24px 0;border-top:1px solid var(--line)}
-.role:last-child{border-bottom:1px solid var(--line)}
-.role .when{font-size:14px;color:var(--soft);margin-top:2px}
-.role ul{margin:12px 0 0;padding-left:18px}
-.role li{margin-bottom:6px}
-
 /* government */
-.gov{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:40px}
+.gov{display:grid;grid-template-columns:minmax(0,1fr);max-width:720px;gap:clamp(28px,5vw,80px);margin-top:40px}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(20px,3vw,32px)}
 .panel h3{margin-bottom:16px}
 dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;font-size:16px}
 dt{color:var(--soft)}dd{margin:0;font-weight:500}
 .pend{color:var(--acc);font-weight:600}
-.naics{list-style:none;margin:0;padding:0}
-.naics li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
-.naics li:first-child{border-top:0;padding-top:0}
-.naics b{font-weight:600;font-variant-numeric:tabular-nums}
-.naics li:first-child b{color:var(--acc)}
 .gov .cta{margin-top:24px}
-.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px;margin-top:48px}
-.who div{border-top:3px solid var(--ink);padding-top:14px}
-.who p{color:var(--soft);margin-top:6px;font-size:15px}
 
 /* contact */
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
@@ -122,7 +99,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;padding-block:24px}
 footer b{color:#fff;font-weight:600}
 
 @media(max-width:900px){
- .hero .wrap,.head,.xp,.gov,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+ .hero .wrap,.head,.gov,.contact .wrap{grid-template-columns:minmax(0,1fr)}
  .steps{grid-template-columns:minmax(0,1fr);gap:28px}
  .steps::before{left:15px;right:auto;top:0;bottom:0;width:2px;height:auto}
  .steps li{padding:0 0 0 54px}
@@ -142,8 +119,7 @@ footer b{color:#fff;font-weight:600}
   </a>
   <ul>
    <li><a href="#services">Services</a></li>
-   <li><a href="#approach">Approach</a></li>
-   <li><a href="#experience">Experience</a></li>
+   <li><a href="#approach">How it works</a></li>
    <li><a href="#government">Government</a></li>
   </ul>
   <a class="btn" href="#contact">Contact</a>
@@ -153,11 +129,11 @@ footer b{color:#fff;font-weight:600}
 <header class="hero" id="top">
  <div class="wrap">
   <div>
-   <h1>Data systems, built and run end to end.</h1>
-   <p class="lead">Arcway Systems designs data pipelines, cloud analytics and reporting, and manages the projects that deliver them, for public agencies, nonprofits and growing businesses.</p>
+   <h1>Better data, clear reports, projects that finish.</h1>
+   <p class="lead">Arcway is a small data and systems firm in Minneapolis. We clean up and connect data, build the reports people rely on, and keep technology projects on track.</p>
    <div class="cta">
-    <a class="btn" href="#contact">Start a conversation</a>
-    <a class="btn ghost" href="#government">Contracting data</a>
+    <a class="btn" href="#contact">Get in touch</a>
+    <a class="btn ghost" href="#government">For government buyers</a>
    </div>
    <div class="facts"><span><b>Arcway LLC</b> · Minneapolis, Minnesota</span><span><b>Small business</b></span><span>UEI <b>ZTGUTL14JS77</b></span></div>
   </div>
@@ -218,7 +194,7 @@ footer b{color:#fff;font-weight:600}
     <path d="M20 22h60M20 32h36" stroke="#55585e" stroke-width="4" stroke-linecap="round"/>
    </g>
    <text x="468" y="440" class="t">Dashboard</text>
-   <text x="468" y="460" class="s">Decisions, on schedule</text>
+   <text x="468" y="460" class="s">Reports people use</text>
   </svg>
  </div>
  <div class="scale" aria-hidden="true"></div>
@@ -227,8 +203,8 @@ footer b{color:#fff;font-weight:600}
 <section class="band dark" id="services">
  <div class="wrap">
   <div class="head">
-   <h2>What we build</h2>
-   <p class="lead">Six lines of work that join up: get the data in order, put it on a sound cloud platform, report on it, and run the project so it lands on time.</p>
+   <h2>Services</h2>
+   <p class="lead">Hire us for one of these, or for all four on the same project.</p>
   </div>
   <div class="grid" id="svcs"></div>
  </div>
@@ -237,36 +213,19 @@ footer b{color:#fff;font-weight:600}
 <section class="band" id="approach">
  <div class="wrap">
   <div class="head">
-   <h2>One principal, from first call to handover</h2>
-   <p class="lead">You work with the person doing the work. Every engagement follows the same four steps, with a written plan and a risk log you can see at any time.</p>
+   <h2>How it works</h2>
+   <p class="lead">You talk directly with the person doing the work, from the first call to the last.</p>
   </div>
   <ol class="steps" id="steps"></ol>
  </div>
 </section>
 
-<section class="band white" id="experience">
- <div class="wrap">
-  <h2>Experience behind the firm</h2>
-  <div class="xp">
-   <div>
-    <div class="figs">
-     <div class="fig"><b>30<span>+</span></b><small>concurrent projects managed</small></div>
-     <div class="fig"><b><span>$</span>3M</b><small>in active project business overseen</small></div>
-     <div class="fig"><b>7</b><small>AWS services in the working toolkit</small></div>
-     <div class="fig"><b>PMP</b><small>in progress, expected January 2027</small></div>
-    </div>
-    <p class="note">This is the experience of Arcway's principal, Percy Thomas, through prior employment and graduate study. It is not Arcway contract history.</p>
-   </div>
-   <div class="roles" id="roles"></div>
-  </div>
- </div>
-</section>
 
 <section class="band" id="government">
  <div class="wrap">
   <div class="head">
-   <h2>For contracting officers</h2>
-   <p class="lead">Arcway LLC is a Minnesota small business registering in SAM.gov for federal work, and available for state, county and city projects in Minnesota.</p>
+   <h2>Government buyers</h2>
+   <p class="lead">Arcway LLC is a small business. We take on federal work and projects for state, county and city offices in Minnesota.</p>
   </div>
   <div class="gov">
    <div class="panel">
@@ -284,20 +243,15 @@ footer b{color:#fff;font-weight:600}
      <a class="btn" href="capability-statement.pdf">Capability statement (PDF)</a>
     </div>
    </div>
-   <div class="panel">
-    <h3>NAICS codes</h3>
-    <ul class="naics" id="naics"></ul>
-   </div>
   </div>
-  <div class="who" id="who"></div>
  </div>
 </section>
 
 <section class="band dark contact" id="contact">
  <div class="wrap">
   <div>
-   <h2>Tell us what you need built</h2>
-   <p class="lead" style="margin-top:18px">Send a short note on the problem, the data involved and your timeline.</p>
+   <h2>Get in touch</h2>
+   <p class="lead" style="margin-top:18px">Send a few lines about the project and when you need it done.</p>
    <dl>
     <dt>Email</dt><dd><a href="mailto:systems.arcway@gmail.com">systems.arcway@gmail.com</a></dd>
     <dt>Principal</dt><dd>Percy Thomas</dd>
@@ -312,12 +266,10 @@ footer b{color:#fff;font-weight:600}
    <label>Email<input id="em" name="email" type="email" autocomplete="email" required></label>
    <label>Type of work
     <select id="kind" name="kind">
-     <option>Data pipeline or analytics</option>
-     <option>Cloud platform (AWS)</option>
-     <option>Dashboards and reporting</option>
-     <option>Project or program management</option>
-     <option>Systems analysis</option>
-     <option>Web application</option>
+     <option>Data cleanup and pipelines</option>
+     <option>Reporting and dashboards</option>
+     <option>AWS setup</option>
+     <option>Project management</option>
      <option>Something else</option>
     </select>
    </label>
@@ -340,41 +292,21 @@ footer b{color:#fff;font-weight:600}
 <script>
 {
 const svcs=[
- ['Data engineering and analytics','Cleaning, ETL and ELT pipelines, relational and dimensional models, and analysis in SQL, Python and R.',['SQL','Python','R'],'M8 12h24M8 20h24M8 28h16'],
- ['Cloud data platforms','Serverless analytics and machine learning on AWS, set up with sensible access controls and costs you can predict.',['S3','Glue','Athena','Lambda','Redshift','SageMaker'],'M10 26a7 7 0 0 1 2-13a10 10 0 0 1 19 1a6 6 0 0 1-1 12z'],
- ['Dashboards and reporting','Power BI and Excel dashboards and reporting workflows that put the right numbers in front of decision makers.',['Power BI','Excel'],'M9 31V19M17 31V12M25 31V22M33 31V8'],
- ['Program and project management','Integrated plans, RAID logs, requirements, milestones and dependencies, and steady coordination across teams.',['RAID','Jira','Milestones'],'M8 10h10M8 20h18M8 30h24M22 10l3 3 6-6'],
- ['Systems analysis','Turning business goals into requirements, mapping processes, and fixing CRM and workflow reporting.',['Salesforce','AccuLynx','Process maps'],'M20 6v8M20 26v8M6 20h8M26 20h8M20 20m-6 0a6 6 0 1 0 12 0a6 6 0 1 0-12 0'],
- ['Custom applications','Architecture, phased roadmaps and MVP scoping for web platforms, then building them in stages.',['Git','Web','MVP'],'M14 12l-8 8 8 8M26 12l8 8-8 8M23 8l-6 24']
+ ['Data cleanup and pipelines','Your data lives in spreadsheets, a CRM and a few exports nobody trusts. We pull it together, fix it, and set it up to refresh on its own.','M8 12h24M8 20h24M8 28h16'],
+ ['Reporting and dashboards','Power BI or Excel reports that answer the questions you actually get asked, built on numbers that match.','M9 31V19M17 31V12M25 31V22M33 31V8'],
+ ['AWS setup','Storage, queries and simple automation on Amazon Web Services, sized for a small team and a small bill.','M10 26a7 7 0 0 1 2-13a10 10 0 0 1 19 1a6 6 0 0 1-1 12z'],
+ ['Project management','Plans, timelines and status reports for technology projects, so everyone knows what is late and why.','M8 10h10M8 20h18M8 30h24M22 10l3 3 6-6']
 ];
-document.getElementById('svcs').innerHTML=svcs.map(([t,d,tags,p])=>`<article class="svc"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${p}" fill="none" stroke="#ff4f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${t}</h3><p>${d}</p><ul>${tags.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+document.getElementById('svcs').innerHTML=svcs.map(([t,d,p])=>`<article class="svc"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="${p}" fill="none" stroke="#ff4f00" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>${t}</h3><p>${d}</p></article>`).join('');
 
 const steps=[
- ['Assess','Review the systems, data and people involved. Agree on the problem and what success looks like.'],
- ['Plan','A written plan with scope, milestones, a risk log and a fixed price or clear rate.'],
- ['Build','Pipelines, platforms, dashboards or applications, delivered in stages you can check.'],
- ['Report and hand over','Documentation, training and a final report, so your team can run what was built.']
+ ['Talk','A call about what is broken or missing, and what you need by when.'],
+ ['Scope','A short written plan with a price. No work starts until you agree to it.'],
+ ['Build','Work happens in pieces you can see and test along the way.'],
+ ['Hand off','Notes and a walkthrough so your team can run it without us.']
 ];
 document.getElementById('steps').innerHTML=steps.map(([t,d])=>`<li><span class="dot"></span><h3>${t}</h3><p>${d}</p></li>`).join('');
 
-const roles=[
- ['Program management, national financial services institution','Project Management Associate, consulting engagement · July 2026 to present',['Supports a multi-year enterprise growth and expansion program across business and technology workstreams.','Built and maintains the integrated program plan and RAID log: one view of milestones, dependencies, risks and issues for senior leadership.']],
- ['Project portfolio and reporting, residential renovation','Consultative Sales and Project Manager · March 2023 to July 2026',['Managed 30+ concurrent projects and about $3M in active business across customers, subcontractors and vendors.','Built reporting workflows in Salesforce, AccuLynx and Excel, and analyzed project and financial data to resolve discrepancies.']],
- ['Cloud and machine learning projects','Graduate and AWS Academy coursework · 2025 to 2026',['Serverless analytics pipeline: S3 landing, Glue catalog, and Athena SQL into analysis-ready tables.','End-to-end machine learning pipeline on SageMaker, from raw S3 data to a tuned model on a real-time endpoint.']],
- ['Education','University of Arizona and University of Minnesota',['M.S., Management Information Systems (Business Intelligence and Analytics), University of Arizona Eller College of Management, expected December 2027.','B.A., Communication Studies, University of Minnesota Twin Cities, 2026.']]
-];
-document.getElementById('roles').innerHTML=roles.map(([t,w,b])=>`<div class="role"><h3>${t}</h3><p class="when">${w}</p><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-
-const naics=[['541512','Computer Systems Design Services (primary)'],['541511','Custom Computer Programming Services'],['541519','Other Computer Related Services'],['541611','Administrative Management and General Management Consulting Services']];
-document.getElementById('naics').innerHTML=naics.map(([c,d])=>`<li><b>${c}</b><span>${d}</span></li>`).join('');
-
-const who=[
- ['Federal agencies','Small, well-defined data, reporting and project support tasks, including simplified acquisitions.'],
- ['Minnesota public sector','Cities, counties and libraries that need reporting cleaned up or a system planned and put in place.'],
- ['Nonprofits','Technology assessments, data cleanup and dashboards that show program results.'],
- ['Businesses','Pipelines, cloud analytics and project management for teams without a data department.']
-];
-document.getElementById('who').innerHTML=who.map(([t,d])=>`<div><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const tk=document.getElementById('ticks');
 tk.innerHTML=Array.from({length:26},(_,i)=>`<line x1="${20+i*24}" y1="400" x2="${20+i*24}" y2="${i%5?408:416}"/>`).join('');
