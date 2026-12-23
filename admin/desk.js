@@ -7,6 +7,8 @@ const LIVE = true;
 const BASE = 'https://fspgxgprpixjmfbuvuwk.supabase.co';
 const KEY = 'sb_publishable_93FT7hIHH-1GOzqJ0DyOdg_H2T1G9Nk';
 const IDLE_MS = 20 * 60 * 1000;
+const STAY_MS = 10 * 60 * 1000;   // a refresh within this long of your last action keeps you signed in
+const SKEY = 'arcway-desk-session';
 const STAGES = [
   ['new', 'New request', 'Reply within one business day and book the discovery session.'],
   ['discovery', 'Discovery', 'Hold the session and write down what they need.'],
@@ -40,7 +42,19 @@ async function call(path, { method = 'GET', body, token, prefer } = {}) {
   return data;
 }
 const claims = t => { try { return JSON.parse(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))); } catch (e) { return {}; } };
-function keep(s) { session = { access: s.access_token, refresh: s.refresh_token, exp: Date.now() + (s.expires_in || 3600) * 1000 }; }
+function keep(s) { session = { access: s.access_token, refresh: s.refresh_token, exp: Date.now() + (s.expires_in || 3600) * 1000 }; remember(); }
+// Kept only in this tab, only once the code step has passed, and thrown away on sign-out or when the tab closes.
+let lastSaved = 0;
+function remember(force) {
+  if (!LIVE || !session || claims(session.access).aal !== 'aal2') return;
+  if (!force && Date.now() - lastSaved < 15000 && sessionStorage.getItem(SKEY)) { const o = recall(true); if (o && o.access === session.access) return; }
+  lastSaved = Date.now(); try { sessionStorage.setItem(SKEY, JSON.stringify({ ...session, seen: lastSaved })); } catch (e) {}
+}
+function forget() { try { sessionStorage.removeItem(SKEY); } catch (e) {} }
+function recall(raw) {
+  try { const o = JSON.parse(sessionStorage.getItem(SKEY) || 'null'); if (!o || !o.access || !o.refresh) return null; if (raw) return o;
+    if (Date.now() - o.seen > STAY_MS || claims(o.access).aal !== 'aal2') { forget(); return null; } return o; } catch (e) { forget(); return null; }
+}
 async function token() {
   if (!session) throw new Refused('Signed out', 401);
   if (session.exp - Date.now() < 90000) keep(await call('/auth/v1/token?grant_type=refresh_token', { method: 'POST', body: { refresh_token: session.refresh } }));
@@ -64,7 +78,7 @@ const remote = {
     keep(await call('/auth/v1/factors/' + factor + '/verify', { method: 'POST', token: session.access, body: { challenge_id: ch.id, code } }));
     if (claims(session.access).aal !== 'aal2') throw new Refused('Code not accepted', 401);
   },
-  async signOut() { const t = session && session.access; session = null; if (t) await call('/auth/v1/logout?scope=global', { method: 'POST', token: t }).catch(() => {}); },
+  async signOut() { const t = session && session.access; session = null; forget(); if (t) await call('/auth/v1/logout?scope=global', { method: 'POST', token: t }).catch(() => {}); },
   load: () => rest('clients?select=*,notes:client_notes(*)&order=created_at.desc&notes.order=created_at.desc'),
   move: (id, stage) => rest('clients?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: { stage }, prefer: 'return=minimal' }),
   insert: v => rest('clients', { method: 'POST', body: { name: v.name, organization: v.organization, email: v.email, phone: v.phone, kind: v.kind, message: v.message, source: 'manual' }, prefer: 'return=minimal' }),
@@ -296,7 +310,7 @@ function lock(msg) {
   $('g_qr').removeAttribute('src'); $('g_secret').textContent = '';
   document.body.classList.add('locked'); show('g1'); gerr(msg || '');
 }
-function poke() { if (document.body.classList.contains('locked')) return; clearTimeout(idleTimer); idleTimer = setTimeout(() => lock('Signed out after 20 minutes without use.'), IDLE_MS); }
+function poke() { if (document.body.classList.contains('locked')) return; remember(); clearTimeout(idleTimer); idleTimer = setTimeout(() => lock('Signed out after 20 minutes without use.'), IDLE_MS); }
 async function enter() { document.body.classList.remove('locked'); poke(); await load(); }
 async function gate(btnForm, fn) {
   const b = btnForm.querySelector('button[type=submit]'); if (b.disabled) return;
@@ -333,4 +347,8 @@ for (const ev of ['pointerdown', 'keydown']) addEventListener(ev, poke, { passiv
 /* ---------- start ---------- */
 $('pvNote').hidden = LIVE; $('pvTag').hidden = LIVE; $('backup').hidden = !LIVE;
 if (LIVE && self.top !== self) { document.body.replaceChildren(); }   // never run inside another page's frame
-else { render(); show('g1'); }
+else {
+  render(); show('g1');
+  const back = LIVE && recall();
+  if (back) (async () => { session = { access: back.access, refresh: back.refresh, exp: back.exp }; try { await token(); await enter(); } catch (e) {} if (!live) lock('Please sign in again.'); })();
+}
