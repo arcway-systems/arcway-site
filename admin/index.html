@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://fspgxgprpixjmfbuvuwk.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Arcway desk</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one calm working desk. A thin header, then five columns read left to right
+   in the order a client moves. Detail opens in a side sheet. Tokens follow the Arcway site. */
+:root{
+  --paper:#ecedee; --card:#ffffff; --ink:#101113; --soft:#5a5d63; --line:#c9cbd0;
+  --acc:#ff4f00; --acct:#c03c00; --hit:#ff4f001c;
+  --ok:#14804f; --warn:#a15c00; --bad:#b3261e;
+  --shadow:#10111326;
+  --mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;
+  --body:Archivo,"Helvetica Neue",Arial,sans-serif;
+  color-scheme:light;
+}
+
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--body);display:flex;flex-direction:column}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em}
+.soft{color:var(--soft)}
+
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:16px 20px;border-bottom:1px solid var(--line)}
+header h1{display:flex;align-items:center;gap:9px;font-size:26px;font-stretch:68%;font-weight:850;text-transform:uppercase;letter-spacing:-.01em;line-height:1}header h1 small{font:500 11px var(--mono);text-transform:none;letter-spacing:.02em;color:var(--soft);align-self:flex-end;padding-bottom:3px}
+header .sum{display:flex;gap:14px;flex-wrap:wrap;color:var(--soft);font-size:13.5px}
+header .sum b{color:var(--ink);font-variant-numeric:tabular-nums}
+header .sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--ink)}
+.btn.dark{background:var(--acc);border-color:var(--acc);color:#fff}.btn.dark:hover{background:#e64600;border-color:#e64600}
+.btn.warn{color:var(--bad)}
+.btn[disabled]{opacity:.5;cursor:default}
+
+#note{margin:12px 20px 0;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#note[hidden]{display:none}
+#note.bad{border-color:var(--bad)}
+#note .dot{width:8px;height:8px;border-radius:50%;background:var(--warn);flex:none}
+#note.bad .dot{background:var(--bad)}
+
+main{flex:1;min-height:0;overflow:auto;padding:16px 20px 24px}
+.board{display:grid;grid-template-columns:repeat(5,minmax(220px,1fr));gap:12px;align-items:start;min-width:1100px}
+.col{background:color-mix(in srgb,var(--card) 55%,var(--paper));border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.col.over{border-color:var(--acc);background:var(--hit)}
+.col h2{font-size:14px;font-weight:700;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.col h2 span{font:500 12px var(--mono);color:var(--soft)}
+.col .hint{font-size:12.5px;color:var(--soft);line-height:1.35;min-height:34px}
+.cards{display:flex;flex-direction:column;gap:8px;min-height:40px}
+.empty{font-size:13px;color:var(--soft);border:1px dashed var(--line);border-radius:10px;padding:12px;text-align:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:5px;width:100%}
+.card:hover{border-color:var(--ink);box-shadow:0 2px 10px var(--shadow)}
+.card .nm{font-weight:650;font-size:14.5px;overflow-wrap:anywhere}
+.card .org{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+.card .row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{display:inline-block;font:500 11.5px var(--mono);padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--soft);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card .next{font-size:12.5px;border-top:1px solid var(--line);padding-top:6px;margin-top:2px;overflow-wrap:anywhere}
+.late{color:var(--bad);font-weight:600}
+.tag.pay{align-self:flex-start}.tag.paid,.tag.deposit_paid{color:var(--ok);border-color:var(--ok)}.tag.overdue{color:var(--bad);border-color:var(--bad)}.tag.invoice_sent{color:var(--warn);border-color:var(--warn)}
+.fresh{border-left:3px solid var(--acc)}
+
+.closed{margin-top:18px;min-width:1100px}
+.closed summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--soft)}
+.closed .cards{flex-direction:row;flex-wrap:wrap;margin-top:10px}
+.closed .card{width:240px}
+
+dialog{border:0;padding:0;margin:0 0 0 auto;height:100%;max-height:100%;width:min(520px,100%);max-width:100%;background:var(--card);color:var(--ink);box-shadow:-12px 0 40px var(--shadow)}
+dialog::backdrop{background:#0006}
+.sheet{display:flex;flex-direction:column;height:100%}
+.sheet .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 12px;border-bottom:1px solid var(--line)}
+.sheet .top h2{font-size:19px;overflow-wrap:anywhere}
+.sheet .body{flex:1;overflow:auto;padding:16px 20px;display:flex;flex-direction:column;gap:16px}
+.sheet .bar{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.x{border:0;background:none;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px;border-radius:8px}
+.stages{display:flex;gap:6px;flex-wrap:wrap}
+.stages button{height:30px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:13px;font-weight:600;cursor:pointer}
+.stages button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+@media (max-width:460px){.grid2{grid-template-columns:1fr}}
+label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--soft);font-weight:500}
+label.wide{grid-column:1/-1}
+input,select,textarea{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:8px 10px;font-size:14.5px;width:100%;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.said{background:var(--paper);border-radius:10px;padding:10px 12px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sec{font:500 12px var(--mono);color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.log{display:flex;flex-direction:column;gap:8px}
+.log div{font-size:13.5px;border-left:2px solid var(--line);padding-left:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.log div.stage{color:var(--soft)}
+.log time{display:block;font:400 11.5px var(--mono);color:var(--soft)}
+.addnote{display:flex;gap:8px;align-items:flex-end}
+.addnote textarea{min-height:44px}
+#err{color:var(--bad);font-size:13.5px}
+@media (prefers-reduced-motion:no-preference){.card{transition:box-shadow .15s,border-color .15s}}
+
+body.locked header,body.locked main,body.locked #note{display:none!important}
+#gate{flex:1;display:flex;align-items:center;justify-content:center;padding:24px}
+body:not(.locked) #gate{display:none}
+.door{width:min(400px,100%);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:16px;box-shadow:0 10px 40px var(--shadow)}
+.door h1{display:flex;align-items:center;gap:10px;font-size:30px;font-stretch:68%;font-weight:850;text-transform:uppercase;letter-spacing:-.01em;line-height:1}
+.door p{font-size:14px;color:var(--soft)}
+.door form{display:flex;flex-direction:column;gap:12px}
+.door .btn{height:42px;font-size:15px}
+.door .code{font:500 24px var(--mono);letter-spacing:.3em;text-align:center}
+.door .qr{align-self:center;width:180px;height:180px;background:#fff;border-radius:10px;padding:8px;border:1px solid var(--line)}
+.door .secret{font:500 13px var(--mono);overflow-wrap:anywhere;background:var(--paper);border-radius:8px;padding:8px 10px;color:var(--ink)}
+.door .link{background:none;border:0;padding:0;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:13px;align-self:flex-start}
+#gerr{color:var(--bad);font-size:13.5px;min-height:1.2em}
+.pv{font:500 11.5px var(--mono);padding:3px 9px;border-radius:999px;background:var(--hit);color:var(--acct)}
+.lock{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--soft)}
+.lock svg{flex:none}
+.mk{width:32px;height:32px;flex:none}
+</style>
+</head>
+<body class="locked">
+<section id="gate" aria-label="Sign in">
+  <div class="door">
+    <div><h1><svg aria-hidden="true" class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><mask id="mb_m"><rect width="64" height="64" fill="#fff"/><path d="M14 52 32 14 50 52" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></mask><mask id="ma_m"><rect width="64" height="64" fill="#fff"/><g transform="rotate(-12 32 32)"><path d="M5 32A27 8.5 0 0 0 59 32" fill="none" stroke="#000" stroke-width="12"/></g></mask><g transform="rotate(-12 32 32)" mask="url(#mb_m)"><path d="M5 32A27 8.5 0 0 1 59 32A27 8.5 0 0 1 5 32" fill="none" stroke="#ff4f00" stroke-width="6"/></g><g mask="url(#ma_m)"><path d="M14 52 32 14 50 52" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="rotate(-12 32 32)"><path d="M5 32A27 8.5 0 0 0 59 32" fill="none" stroke="#ff4f00" stroke-width="6"/></g></svg>Arcway</h1><p style="margin-top:8px">Client desk. Private, owner sign-in only.</p></div>
+    <p id="pvNote" class="pv" hidden style="font:500 13px var(--body);align-self:flex-start;border-radius:10px;padding:8px 10px;line-height:1.4">Preview with made-up clients. Type anything in the boxes to see each step. Do not use a real password here.</p>
+    <form id="g1" novalidate>
+      <label>Email<input id="g_email" type="email" autocomplete="username" required maxlength="200"></label>
+      <label>Password<input id="g_pass" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <button class="btn dark" type="submit">Continue</button>
+    </form>
+    <form id="g2" hidden novalidate>
+      <p>Open your authenticator app and type the 6-digit code for Arcway.</p>
+      <input id="g_code" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-label="6-digit code">
+      <button class="btn dark" type="submit">Open the desk</button>
+      <button class="link" type="button" id="gBack">Start over</button>
+    </form>
+    <form id="g3" hidden novalidate>
+      <p>First time here. Scan this with an authenticator app on your phone, then type the 6-digit code it shows. From now on the desk asks for a code every time.</p>
+      <img class="qr" id="g_qr" alt="Code to scan with your authenticator app">
+      <div><p style="font-size:12.5px">Cannot scan? Type this key into the app instead:</p><div class="secret" id="g_secret"></div></div>
+      <input id="g_code2" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" aria-label="6-digit code">
+      <button class="btn dark" type="submit">Turn on and open the desk</button>
+    </form>
+    <div id="gerr" role="alert"></div>
+    <div class="lock"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>You are signed out when you close this tab, and after 20 minutes without use.</span></div>
+  </div>
+</section>
+<header>
+  <h1><svg aria-hidden="true" class="mk" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><mask id="mb_m"><rect width="64" height="64" fill="#fff"/><path d="M14 52 32 14 50 52" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" /></mask><mask id="ma_m"><rect width="64" height="64" fill="#fff"/><g transform="rotate(-12 32 32)"><path d="M5 32A27 8.5 0 0 0 59 32" fill="none" stroke="#000" stroke-width="12"/></g></mask><g transform="rotate(-12 32 32)" mask="url(#mb_m)"><path d="M5 32A27 8.5 0 0 1 59 32A27 8.5 0 0 1 5 32" fill="none" stroke="#ff4f00" stroke-width="6"/></g><g mask="url(#ma_m)"><path d="M14 52 32 14 50 52" fill="none" stroke="#111111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="rotate(-12 32 32)"><path d="M5 32A27 8.5 0 0 0 59 32" fill="none" stroke="#ff4f00" stroke-width="6"/></g></svg>Arcway<small>desk</small></h1>
+  <span class="pv" id="pvTag" hidden>Preview, made-up clients</span>
+  <div class="sum" id="sum"></div>
+  <span class="sp"></span>
+  <span class="mono soft" id="stamp"></span>
+  <button class="btn" id="backup" type="button">Download backup</button>
+  <button class="btn" id="refresh" type="button">Refresh</button>
+  <button class="btn dark" id="add" type="button">Add a client</button>
+  <button class="btn" id="out" type="button">Sign out</button>
+</header>
+<div id="note" hidden><span class="dot"></span><span id="noteText"></span><button class="btn" id="retry" type="button" hidden>Try again</button></div>
+<main>
+  <div class="board" id="board"></div>
+  <details class="closed" id="closedBox"><summary id="closedSum">Closed</summary><div class="cards" id="closedCards"></div></details>
+</main>
+
+<dialog id="dlg" aria-labelledby="dName">
+  <form class="sheet" id="form" method="dialog" novalidate>
+    <div class="top">
+      <div><h2 id="dName">Client</h2><div class="soft" id="dMeta" style="font-size:13px"></div></div>
+      <button class="x" type="button" id="close" aria-label="Close">×</button>
+    </div>
+    <div class="body">
+      <div id="stageWrap"><div class="sec" style="margin-bottom:8px">Stage</div><div class="stages" id="stages"></div></div>
+      <div id="saidWrap"><div class="sec" style="margin-bottom:8px">What they asked for</div><div class="said" id="said"></div></div>
+      <div class="grid2">
+        <label>Name<input id="f_name" required maxlength="120"></label>
+        <label>Organization<input id="f_organization" maxlength="160"></label>
+        <label>Email<input id="f_email" type="email" required maxlength="200"></label>
+        <label>Phone<input id="f_phone" maxlength="40"></label>
+        <label class="wide">Interested in<input id="f_kind" maxlength="80" list="kinds"></label>
+        <label class="wide" id="msgWrap">What they need<textarea id="f_message" maxlength="4000"></textarea></label>
+      </div>
+      <div class="grid2" id="workWrap">
+        <label class="wide">Next step<input id="f_next_step" placeholder="Reply and book the discovery session"></label>
+        <label>Next step due<input id="f_next_step_due" type="date"></label>
+        <label>Discovery session<input id="f_discovery_at" type="datetime-local"></label>
+        <label>One-time value ($)<input id="f_est_value" type="number" min="0" step="50" inputmode="decimal"></label>
+        <label>Monthly value ($)<input id="f_monthly_value" type="number" min="0" step="50" inputmode="decimal"></label>
+        <label>Payment<select id="f_payment_status"><option value="none">Nothing sent yet</option><option value="invoice_sent">Invoice sent</option><option value="deposit_paid">Deposit paid</option><option value="paid">Paid in full</option><option value="overdue">Overdue</option></select></label>
+        <label>Invoice or payment link<input id="f_payment_link" type="url" maxlength="500" placeholder="https://"></label>
+        <label class="wide" id="reasonWrap">Why it closed<input id="f_closed_reason" placeholder="Not a fit, went quiet, chose someone else"></label>
+      </div>
+      <div id="notesWrap">
+        <div class="sec" style="margin-bottom:8px">Notes and history</div>
+        <div class="addnote"><textarea id="f_note" placeholder="Write a note about a call, email or meeting"></textarea><button class="btn" type="button" id="noteBtn">Add note</button></div>
+        <div class="log" id="log" style="margin-top:12px"></div>
+      </div>
+      <div id="err" role="alert"></div>
+    </div>
+    <div class="bar">
+      <button class="btn warn" type="button" id="del">Delete</button>
+      <span style="flex:1"></span>
+      <button class="btn" type="button" id="cancel">Cancel</button>
+      <button class="btn dark" type="submit" id="save">Save</button>
+    </div>
+  </form>
+</dialog>
+<datalist id="kinds">
+  <option>Readiness check</option><option>Front office system</option><option>Connect and clean data</option>
+  <option>Dashboards and reporting</option><option>AI automation</option><option>Secure cloud foundation</option>
+  <option>Project management</option><option>Online presence</option><option>Government work</option>
+  <option>Capability statement request</option><option>Something else</option>
+</datalist>
+
+<script src="desk.js"></script>
+</body>
+</html>
