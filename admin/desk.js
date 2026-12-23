@@ -315,7 +315,7 @@ $('g1').addEventListener('submit', e => {
   if (!email || !pass) { gerr('Type your email and password.'); return; }
   gate($('g1'), async () => {
     pending = await db.signIn(email, pass); $('g_pass').value = '';
-    if (pending.step === 'enroll') { $('g_qr').src = pending.qr; $('g_secret').textContent = pending.secret; show('g3'); } else show('g2');
+    if (pending.step === 'enroll') { const q = String(pending.qr || ''), at = q.indexOf('<svg'); $('g_qr').src = at >= 0 ? 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(q.slice(at)) : q; $('g_secret').textContent = pending.secret; show('g3'); } else show('g2');
   });
 });
 for (const [form, input] of [['g2', 'g_code'], ['g3', 'g_code2']]) {
