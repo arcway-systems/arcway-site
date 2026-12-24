@@ -29,6 +29,18 @@
   const again = $('ckagain');
   if (again) again.addEventListener('click', () => ck.classList.add('on'));
 
+  // Offering video: use the light or dark cut to match the page, without interrupting one that is playing.
+  const video = $('ov');
+  if (video) {
+    const cut = () => {
+      if (!video.paused && !video.ended) return;
+      const base = video.dataset.base + (arcway.isLight() ? '-light' : '-dark');
+      if (video.getAttribute('src') === base + '.mp4') return;
+      video.poster = base + '.jpg'; video.src = base + '.mp4';
+    };
+    cut(); themeListeners.push(cut);
+  }
+
   // The year in the footer.
   $('yr').textContent = new Date().getFullYear();
 
