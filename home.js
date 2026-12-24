@@ -162,8 +162,11 @@
   const clamp = k => Math.min(1, Math.max(0, k));
   const update = () => {
     const vh = innerHeight, m = mani.getBoundingClientRect();
-    const on = reduced ? words.length : Math.round(clamp((vh * .8 - m.top) / (m.height + vh * .25)) * words.length);
-    words.forEach((w, i) => w.classList.toggle('on', i < on));
+    // Each row lights left to right as it rises, and is fully lit once its bottom edge is 86% of the way down the screen.
+    words.forEach(w => {
+      const r = w.getBoundingClientRect();
+      w.classList.toggle('on', reduced || r.bottom + (r.left - m.left) / m.width * vh * .1 < vh * .96);
+    });
     const stacked = innerWidth <= 900, top = row.getBoundingClientRect().top;
     steps.forEach((li, i) => {
       // Side by side: one sweep across the three. Stacked on a phone: each step fills as it comes up the screen.
