@@ -29,21 +29,17 @@
   const again = $('ckagain');
   if (again) again.addEventListener('click', () => ck.classList.add('on'));
 
-  // Offering video: use the light or dark cut to match the page. A video already started keeps its place when the theme changes.
+  // Offering video: the player's controls appear once it starts, so they don't cover the cover picture.
   const video = $('ov');
   if (video) {
-    const cut = () => {
-      const base = video.dataset.base + (arcway.isLight() ? '-light' : '-dark');
-      if (video.getAttribute('src') === base + '.mp4') return;
-      const at = video.currentTime, playing = !video.paused && !video.ended;
-      video.poster = base + '.jpg'; video.src = base + '.mp4';
-      if (at > 0) {
-        video.addEventListener('loadedmetadata', () => { video.currentTime = at; if (playing) video.play().catch(() => {}); }, { once: true });
-        video.load();
-      }
-    };
-    cut(); themeListeners.push(cut);
+    const start = () => { video.controls = true; video.parentNode.classList.add('on'); video.play().catch(() => {}); };
+    $('ovp').addEventListener('click', start);
+    video.addEventListener('click', () => { if (!video.controls) start(); });
   }
+
+  // Offering buttons: on narrow screens, bring the current one into view.
+  const here = document.querySelector('.onav a[aria-current]');
+  if (here) here.parentNode.scrollLeft = here.offsetLeft - (here.parentNode.clientWidth - here.offsetWidth) / 2;
 
   // The year in the footer.
   $('yr').textContent = new Date().getFullYear();
