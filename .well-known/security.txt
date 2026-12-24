@@ -1,4 +1,4 @@
-Contact: mailto:systems.arcway@gmail.com
+Contact: mailto:hello@arcway.systems
 Expires: 2027-12-23T00:00:00.000Z
 Preferred-Languages: en
 Canonical: https://arcway.systems/.well-known/security.txt

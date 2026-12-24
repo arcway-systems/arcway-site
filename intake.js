@@ -8,7 +8,7 @@
 (function () {
   var URL = 'https://fspgxgprpixjmfbuvuwk.supabase.co/rest/v1/clients';
   var KEY = 'sb_publishable_93FT7hIHH-1GOzqJ0DyOdg_H2T1G9Nk';
-  var MAIL = 'systems.arcway@gmail.com';
+  var MAIL = 'hello@arcway.systems';
 
   var form = document.getElementById('f');
   if (!form) return;

@@ -272,3 +272,8 @@ h1{font-size:clamp(46px,min(6.4vw,11svh),118px)}
  .vplay{width:64px;height:64px}
  .vplay svg{width:26px;height:26px}
 }
+.call{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--acc);color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;white-space:nowrap;transition:background .25s}
+.call:hover{background:#e64600}
+@media(max-width:1280px){
+ .onair{display:none}
+}
