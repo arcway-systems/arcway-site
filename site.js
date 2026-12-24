@@ -29,14 +29,18 @@
   const again = $('ckagain');
   if (again) again.addEventListener('click', () => ck.classList.add('on'));
 
-  // Offering video: use the light or dark cut to match the page, without interrupting one that is playing.
+  // Offering video: use the light or dark cut to match the page. A video already started keeps its place when the theme changes.
   const video = $('ov');
   if (video) {
     const cut = () => {
-      if (!video.paused && !video.ended) return;
       const base = video.dataset.base + (arcway.isLight() ? '-light' : '-dark');
       if (video.getAttribute('src') === base + '.mp4') return;
+      const at = video.currentTime, playing = !video.paused && !video.ended;
       video.poster = base + '.jpg'; video.src = base + '.mp4';
+      if (at > 0) {
+        video.addEventListener('loadedmetadata', () => { video.currentTime = at; if (playing) video.play().catch(() => {}); }, { once: true });
+        video.load();
+      }
     };
     cut(); themeListeners.push(cut);
   }
